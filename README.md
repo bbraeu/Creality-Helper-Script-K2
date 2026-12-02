@@ -4,6 +4,10 @@ A menu-driven helper script for the **Creality K2 series**: K2 / K2 Combo (with 
 The script reads the hardware from your stock `printer.cfg` (bed size, chamber heater, chamber fan / sensor,
 fans, Z-tilt) instead of assuming one model.
 
+> **Tested on the K2 (base) only.** The K2 Pro and K2 Plus support is not tested on a real printer yet.
+> It is based on Creality's original configs for these models, so at least it should not be harmful.
+> Back up your config folder before you try it on a Pro or Plus.
+
 Forked from [sw3defy's K2 Plus Helper Script](https://github.com/sw3defy/Creality-Helper-Script-K2-Plus), which is based on the excellent [Guilouz Creality Helper Script](https://github.com/Guilouz/Creality-Helper-Script).
 
 ## Wiki & Documentation
@@ -87,8 +91,10 @@ On a K2 without a chamber heater, `CHAMBER_HEAT` and `PID_CHAMBER` are not insta
 `printer.cfg` actually defines. `WARMUP` moves stay inside the `[bed_mesh]` area (the K2's travel
 limits reach past the bed), and fan macros respect the pins' `scale: 255`.
 
-Detection was checked against Creality's published K2 config
-([CrealityOfficial/K2_Series_Klipper](https://github.com/CrealityOfficial/K2_Series_Klipper), `F021_CR0CN200400C10`).
+Detection was checked against Creality's published configs
+([CrealityOfficial/K2_Series_Klipper](https://github.com/CrealityOfficial/K2_Series_Klipper)):
+`F021_CR0CN200400C10` (K2), `F012_CR0CN200400C10` (K2 Pro), `F008_CR0CN240319C13` (K2 Plus).
+Only the K2 was tested on real hardware.
 
 ## KAMP on the K2
 
@@ -131,7 +137,7 @@ Option 1 -> 2 replaces it with the current upstream Moonraker (Entware Python 3.
 
 ## Requirements
 
-- Creality K2 / K2 Combo (also K2 Pro, K2 Plus)
+- Creality K2 / K2 Combo (K2 Pro and K2 Plus: not tested on a real printer yet)
 - Root SSH access enabled
 - SSH client (e.g. PuTTY on Windows)
 - Entware (option 13) for OctoEverywhere, Mobileraker Companion, OctoApp and Git Backup
